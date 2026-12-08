@@ -8,6 +8,15 @@ dès la première version publiée.
 
 ### Ajouté
 
+- **M2 — Import et API Market Data :** schéma Prisma
+  (`DataSource`, `Instrument`, `PriceBar`, `ImportBatch`,
+  `ImportRowIssue`), parseur CSV EOD, import idempotent (checksum),
+  endpoints `POST/GET /api/market/imports` et
+  `GET /api/market/instruments` (+ prix), throttle/CORS/limite 10 Mo,
+  pages Data et Market branchées sur l'API avec fallback démo
+  explicite.
+- ADR `docs/decisions/0002-market-csv-import.md` (format CSV,
+  idempotence, catégories de données).
 - Fondations exécutables : API NestJS, interface Vite React,
   PostgreSQL via Docker Compose et pipeline d'intégration.
 - Documentation de cadrage du produit et du MVP.
