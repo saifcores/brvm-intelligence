@@ -1,6 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { AcademyProvider } from "../../lib/academy/AcademyContext";
+import { clearAcademyProgress } from "../../lib/academy/storage";
 import { AuthProvider } from "../../lib/auth/AuthContext";
 import {
   saveAuthUser,
@@ -17,6 +19,7 @@ afterEach(() => {
 
 beforeEach(() => {
   localStorage.clear();
+  clearAcademyProgress();
   saveAuthUser({
     email: "ada@example.com",
     firstName: "Ada",
@@ -34,9 +37,11 @@ function renderOverview() {
   return render(
     <ThemeProvider>
       <AuthProvider>
-        <MemoryRouter>
-          <OverviewPage />
-        </MemoryRouter>
+        <AcademyProvider>
+          <MemoryRouter>
+            <OverviewPage />
+          </MemoryRouter>
+        </AcademyProvider>
       </AuthProvider>
     </ThemeProvider>,
   );

@@ -8,10 +8,10 @@ import {
   Skeleton,
   StatCard,
 } from "../../components/ui";
+import { useAcademy } from "../../lib/academy/AcademyContext";
 import { useAuth } from "../../lib/auth/AuthContext";
 import {
   indexQuotes,
-  lessonResume,
   overviewFreshness,
   portfolioSummary,
   staleFreshness,
@@ -230,31 +230,7 @@ function OverviewNormal({
         </article>
       </div>
 
-      <article className={styles.card}>
-        <h2 className={styles.cardTitle}>Reprendre ma leçon</h2>
-        <p className={styles.cardMeta}>{lessonResume.level}</p>
-        <h3 style={{ margin: 0, fontSize: 18 }}>{lessonResume.title}</h3>
-        <div
-          className={styles.progress}
-          role="progressbar"
-          aria-valuenow={lessonResume.progress}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div
-            className={styles.progressBar}
-            style={{ width: `${lessonResume.progress}%` }}
-          />
-        </div>
-        <p className={styles.cardMeta}>
-          {lessonResume.progress} % · {lessonResume.eta} · {lessonResume.note}
-        </p>
-        <div>
-          <Button variant="secondary" onClick={() => navigate("/academy")}>
-            Reprendre la leçon
-          </Button>
-        </div>
-      </article>
+      <LessonResumeCard />
 
       <section className={styles.card}>
         <div
@@ -341,5 +317,58 @@ function IndexStrip({ stale = false }: { stale?: boolean }) {
         />
       ))}
     </section>
+  );
+}
+
+function LessonResumeCard() {
+  const navigate = useNavigate();
+  const { resume } = useAcademy();
+
+  if (!resume) {
+    return (
+      <article className={styles.card}>
+        <h2 className={styles.cardTitle}>Academy</h2>
+        <p className={styles.cardMeta}>
+          Six niveaux pour comprendre la BRVM à ton rythme.
+        </p>
+        <div>
+          <Button variant="secondary" onClick={() => navigate("/academy")}>
+            Ouvrir Academy
+          </Button>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article className={styles.card}>
+      <h2 className={styles.cardTitle}>Reprendre ma leçon</h2>
+      <p className={styles.cardMeta}>{resume.label}</p>
+      <h3 style={{ margin: 0, fontSize: 18 }}>{resume.lesson.title}</h3>
+      <div
+        className={styles.progress}
+        role="progressbar"
+        aria-valuenow={resume.readingProgress}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div
+          className={styles.progressBar}
+          style={{ width: `${resume.readingProgress}%` }}
+        />
+      </div>
+      <p className={styles.cardMeta}>
+        {resume.readingProgress} % · ≈ {resume.lesson.durationMin} min · Quiz à
+        la fin de la leçon
+      </p>
+      <div>
+        <Button
+          variant="secondary"
+          onClick={() => navigate(`/academy/lessons/${resume.lesson.id}`)}
+        >
+          Reprendre la leçon
+        </Button>
+      </div>
+    </article>
   );
 }
