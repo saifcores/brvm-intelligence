@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+apps/backend/src/generated/
+.DS_Store
+
+# Override global Python `lib/` ignore so frontend source is tracked.
+!apps/frontend/src/lib/
+!apps/frontend/src/lib/**
