@@ -191,6 +191,10 @@
   color: inherit;
 }
 
+a.glossaryTerm {
+  cursor: pointer;
+}
+
 .simulatedBanner {
   display: flex;
   align-items: center;
