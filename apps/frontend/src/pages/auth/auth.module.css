@@ -1,0 +1,160 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 560px) 1fr;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.formPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: 48px 64px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-indigo-veil);
+  border: 1px solid var(--color-indigo-veil-border);
+  color: var(--color-indigo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  max-width: 36ch;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 360px;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-down);
+  font-size: 13px;
+}
+
+.formActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.mutedLink {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.mutedLink:hover {
+  color: var(--color-indigo);
+}
+
+.switchLine {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  max-width: 42ch;
+}
+
+.marketing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: 64px;
+  background:
+    radial-gradient(
+      circle at top right,
+      var(--color-indigo-veil),
+      transparent 55%
+    ),
+    var(--color-bg);
+}
+
+.marketingEyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.marketingTitle {
+  font-size: 44px;
+  line-height: 52px;
+  max-width: 14ch;
+}
+
+.marketingTagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--color-indigo);
+}
+
+.marketingBody {
+  margin: 0;
+  color: var(--color-text-secondary);
+  max-width: 42ch;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .formPanel {
+    padding: 32px 24px;
+    border-right: 0;
+  }
+
+  .marketing {
+    display: none;
+  }
+}
