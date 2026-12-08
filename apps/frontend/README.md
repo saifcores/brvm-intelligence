@@ -25,33 +25,39 @@ les variables `VITE_*` dans le `.env` à la racine du dépôt et proxifie
 ```
 src/
   styles/           tokens + global
-  lib/              thème, auth mock, watchlist
+  lib/              thème, auth, watchlist, portfolio, academy
   components/ui/    primitives du design system
   components/shell/ sidebar, top bar, mobile nav, Cmd/Ctrl+K
-  pages/            auth, overview, market, companies, stubs
-  mocks/            séance, cote, fiches sociétés
+  pages/            auth, overview, market, companies, academy…
+  mocks/            séance, cote, fiches, contenus Academy
 ```
 
 ## Routes
 
-| Chemin                                         | Rôle                                             |
-| ---------------------------------------------- | ------------------------------------------------ |
-| `/connexion`, `/inscription`                   | auth mock (hors shell)                           |
-| `/onboarding/1..3`                             | niveau, capital, disclaimer                      |
-| `/`                                            | Overview                                         |
-| `/market`                                      | cote de séance + panneau valeur                  |
-| `/companies`                                   | catalogue                                        |
-| `/companies/:ticker/*`                         | fiche (apercu, etats, ratios, dividendes, notes) |
-| `/portfolio`                                   | portefeuille simulé (achat/vente)                |
-| `/academy`                                     | stub MVP                                         |
-| `/dividends`, `/journal`, `/glossary`, `/data` | stubs                                            |
-| `/settings`                                    | compte mock + variantes Overview                 |
-| `/plus`                                        | menu mobile « Plus »                             |
-| `/dev/components`                              | revue visuelle des composants                    |
-| `/dev/health`                                  | health-check API                                 |
+| Chemin                            | Rôle                                             |
+| --------------------------------- | ------------------------------------------------ |
+| `/connexion`, `/inscription`      | auth mock (hors shell)                           |
+| `/onboarding/1..3`                | niveau, capital, disclaimer                      |
+| `/`                               | Overview                                         |
+| `/market`                         | cote de séance + panneau valeur                  |
+| `/companies`                      | catalogue                                        |
+| `/companies/:ticker/*`            | fiche (apercu, etats, ratios, dividendes, notes) |
+| `/portfolio`                      | portefeuille simulé (achat/vente)                |
+| `/academy`                        | hub niveaux / reprise / glossaire teaser         |
+| `/academy/levels/:levelId`        | liste des leçons d’un niveau                     |
+| `/academy/lessons/:lessonId`      | lecture de leçon                                 |
+| `/academy/lessons/:lessonId/quiz` | quiz (Q / correction / résultat)                 |
+| `/academy/exercises/:exerciseId`  | exercice pratique (PER Sonatel)                  |
+| `/glossary`                       | glossaire A–Z + recherche                        |
+| `/dividends`, `/journal`, `/data` | stubs                                            |
+| `/settings`                       | compte mock + variantes Overview                 |
+| `/plus`                           | menu mobile « Plus »                             |
+| `/dev/components`                 | revue visuelle des composants                    |
+| `/dev/health`                     | health-check API                                 |
 
 Auth mock : `localStorage` (`brvm.auth`, `brvm.onboarding`, `brvm.flags`).
 Watchlist : `brvm.watchlist`. Portefeuille : `brvm.portfolio`.
+Academy : `brvm.academy` (progression leçons / quiz).
 N’importe quel e-mail + mot de passe ≥ 8 caractères fonctionne.
 
 Thème : bouton dans la top bar, attribut `data-theme` sur `<html>`.
