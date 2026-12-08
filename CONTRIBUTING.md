@@ -29,7 +29,7 @@ Utiliser le modèle d'issue « Rapport de bogue » et indiquer :
 
 - le comportement observé et le comportement attendu ;
 - les étapes de reproduction ;
-- la version, la branche et l'environnement (système, Java, Node) ;
+- la version, la branche et l'environnement (système, Node.js) ;
 - des captures ou journaux utiles, sans secret ni donnée personnelle.
 
 Pour une faille de sécurité, suivre [SECURITY.md](SECURITY.md). Ne pas
@@ -63,10 +63,9 @@ ouvrir d'issue publique.
 
 ## Environnement local
 
-Les prérequis et le démarrage sont décrits dans le README : Java 21,
-Maven, Node.js LTS, Docker et Docker Compose. Les commandes exactes
-dépendent des applications réellement présentes dans `apps/backend` et
-`apps/frontend`.
+Les prérequis et le démarrage sont décrits dans le README : Node.js 24,
+npm 11, Docker et Docker Compose. Les commandes exactes sont dans
+`apps/backend` et `apps/frontend`.
 
 Ne jamais committer de secret. Partir de `.env.example` lorsqu'il existe.
 

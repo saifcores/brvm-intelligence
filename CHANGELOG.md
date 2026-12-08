@@ -8,7 +8,14 @@ dès la première version publiée.
 
 ### Ajouté
 
+- Fondations exécutables : API NestJS, interface Vite React,
+  PostgreSQL via Docker Compose et pipeline d'intégration.
 - Documentation de cadrage du produit et du MVP.
+
+### Modifié
+
+- La stack cible passe de Spring Boot et Next.js à NestJS 12,
+  Prisma 7 et Vite avec React.
 - Licence propriétaire : tous droits réservés.
 - Guide de contribution, code de conduite et politique de sécurité.
 - Modèles d'issue et de pull request.

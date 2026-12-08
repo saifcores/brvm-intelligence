@@ -19,7 +19,6 @@ labels: bug
 
 - Système :
 - Branche ou commit :
-- Java :
 - Node.js :
 
 ## Contexte

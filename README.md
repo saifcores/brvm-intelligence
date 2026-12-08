@@ -231,20 +231,23 @@ séparant les domaines métier.
   -----------------------------------------------------------------------
   Couche                  Technologie cible       Utilisation
   ----------------------- ----------------------- -----------------------
-  Frontend                Next.js, React,         Interface utilisateur
+  Frontend                Vite, React,            Interface utilisateur
                           TypeScript              
 
-  Backend                 Java 21, Spring Boot 3+ API REST et logique
+  Backend                 NestJS 12               API REST et logique
                                                   métier
 
-  Sécurité                Spring Security         Authentification et
-                                                  autorisation
+  Sécurité                Passport et JWT         Authentification, dans
+                                                  le futur module
+                                                  identity
 
-  Persistance             Spring Data JPA         Accès aux données
+  Persistance             Prisma 7                Accès aux données et
+                                                  migrations
 
-  Traitements             Spring Batch            Imports et traitements
+  Traitements             Commandes Nest          Imports, après la
+                                                  fondation
 
-  Modularité              Spring Modulith         Organisation des
+  Modularité              Modules NestJS          Organisation des
                                                   modules
 
   Base de données         PostgreSQL              Données métier et
@@ -258,12 +261,17 @@ séparant les domaines métier.
   CI/CD                   GitHub Actions          Compilation et tests
                                                   automatisés
 
+  Tests                   Vitest                  Tests unitaires des
+                                                  deux applications
+
   Observabilité           OpenTelemetry           Traces et métriques,
                                                   selon le déploiement
   -----------------------------------------------------------------------
 
-Les versions et dépendances exactes seront définies dans les fichiers de
-build du projet.
+Les versions exactes sont épinglées dans les fichiers `package.json`.
+Node.js 24 est requis : le CLI NestJS 12 ne s'installe pas avec le npm
+livré par Node.js 22.23. Prisma 7.10 est la dernière version 7 stable.
+Prisma 8 reste une release candidate et n'est pas utilisé.
 
 ### Modules backend envisagés
 
@@ -286,8 +294,8 @@ flowchart TD
     MARKET["Module Market Data"]
     COMPANY["Module Company & Analytics"]
     DB[("PostgreSQL")]
-    API["Spring Boot REST API"]
-    WEB["Next.js Frontend"]
+    API["NestJS REST API"]
+    WEB["Vite React"]
     USER["Utilisateur"]
 
     SOURCE --> IMPORT
@@ -309,34 +317,30 @@ Structure cible proposée pour le dépôt :
 brvm-intelligence/
 ├── apps/
 │   ├── backend/
+│   │   ├── prisma/
 │   │   ├── src/
-│   │   ├── pom.xml
+│   │   ├── package.json
 │   │   └── README.md
 │   └── frontend/
-│       ├── app/
-│       ├── public/
+│       ├── src/
+│       ├── index.html
 │       ├── package.json
 │       └── README.md
-├── infrastructure/
-│   ├── docker/
-│   └── monitoring/
 ├── docs/
-│   ├── product/
-│   │   ├── PRD.md
-│   │   └── ROADMAP.md
-│   ├── architecture/
-│   │   ├── C4.md
-│   │   └── DATA_MODEL.md
 │   └── decisions/
-├── scripts/
+│       └── 0001-nestjs-and-vite.md
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── .env.example
 ├── .gitignore
 ├── compose.yaml
 └── README.md
 ```
 
-Cette structure est une cible d'organisation. Elle pourra être ajustée
-selon les fichiers réellement créés pendant les premiers jalons.
+Les modules métier restent une carte, pas des dossiers vides. Les
+dossiers `docs/product`, `infrastructure` et `scripts` apparaîtront
+quand ils auront un contenu. Redis et OpenTelemetry restent optionnels.
 
 ------------------------------------------------------------------------
 
@@ -345,10 +349,7 @@ selon les fichiers réellement créés pendant les premiers jalons.
 Pour développer localement, prévoir :
 
 -   Git.
--   Java 21.
--   Maven, ou le Maven Wrapper du backend.
--   Node.js, version LTS compatible avec la version de Next.js retenue.
--   npm, pnpm ou le gestionnaire de paquets choisi.
+-   Node.js 24.15 ou plus récent, avec npm 11.
 -   Docker et Docker Compose.
 -   Un éditeur de code.
 
@@ -356,21 +357,17 @@ Vérifier les installations :
 
 ``` bash
 git --version
-java -version
-docker --version
-docker compose version
 node --version
 npm --version
+docker --version
+docker compose version
 ```
 
 ------------------------------------------------------------------------
 
 ## ⚙️ Installation et démarrage
 
-Les commandes ci-dessous décrivent le parcours de démarrage cible. Elles
-supposent que les applications, le fichier Compose et les scripts
-correspondants ont été créés. Adapter les chemins si l'organisation du
-dépôt évolue.
+Les commandes ci-dessous démarrent la fondation locale.
 
 ### 1. Récupérer le projet
 
@@ -400,18 +397,16 @@ docker compose ps
 
 ### 4. Démarrer le backend
 
-Avec Maven Wrapper, depuis le dossier backend :
+Dans un terminal :
 
 ``` bash
 cd apps/backend
-./mvnw spring-boot:run
+npm install
+npm run start:dev
 ```
 
-Sous Windows :
-
-``` powershell
-mvnw.cmd spring-boot:run
-```
+L'API écoute sur `http://localhost:8080`. Le contrôle de santé est
+`GET /api/health`.
 
 ### 5. Démarrer le frontend
 
@@ -425,12 +420,8 @@ npm run dev
 
 ### 6. Accéder à l'application
 
-Par défaut, Next.js démarre généralement sur `http://localhost:3000`,
-sauf configuration différente.
-
-L'URL du backend et son éventuelle documentation API seront indiquées
-dans la configuration et la documentation technique une fois les
-endpoints créés.
+L'interface Vite est disponible sur `http://localhost:5173`. Elle
+affiche l'état renvoyé par l'API.
 
 ------------------------------------------------------------------------
 
@@ -452,15 +443,17 @@ POSTGRES_PASSWORD=change_me
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
 
+DATABASE_URL=postgresql://brvm_user:change_me@localhost:5432/brvm_intelligence
+
 # Backend
 BACKEND_PORT=8080
 
 # Frontend
-NEXT_PUBLIC_API_URL=http://localhost:8080
+VITE_API_URL=http://localhost:8080
 ```
 
 Les noms de variables doivent rester cohérents entre Docker Compose,
-Spring Boot et Next.js.
+NestJS et Vite.
 
 **Sécurité :** - Utiliser des secrets différents en local et en
 production. - Ne jamais publier de mots de passe, clés API ou tokens. -
