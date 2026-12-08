@@ -1,0 +1,11 @@
+// No domain models yet. The first migration arrives with the
+// first business module. The client is used for the health check.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
