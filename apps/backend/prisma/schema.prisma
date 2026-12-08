@@ -1,5 +1,4 @@
-// No domain models yet. The first migration arrives with the
-// first business module. The client is used for the health check.
+// M2 market data: sources, instruments, EOD bars, import batches.
 
 generator client {
   provider = "prisma-client"
@@ -8,4 +7,91 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum DataCategory {
+  official
+  imported
+  calculated
+  fictive
+}
+
+enum ImportBatchStatus {
+  applied
+  partial
+  failed
+}
+
+enum PriceValidationStatus {
+  valid
+}
+
+model DataSource {
+  id        String        @id @default(cuid())
+  code      String        @unique
+  name      String
+  category  DataCategory  @default(imported)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  batches   ImportBatch[]
+  priceBars PriceBar[]
+}
+
+model Instrument {
+  id        String     @id @default(cuid())
+  symbol    String     @unique
+  name      String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  priceBars PriceBar[]
+}
+
+model ImportBatch {
+  id              String            @id @default(cuid())
+  dataSourceId    String
+  dataSource      DataSource        @relation(fields: [dataSourceId], references: [id])
+  fileName        String
+  contentChecksum String            @unique
+  status          ImportBatchStatus
+  acceptedCount   Int
+  rejectedCount   Int
+  importedAt      DateTime          @default(now())
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  rowIssues       ImportRowIssue[]
+  priceBars       PriceBar[]
+}
+
+model ImportRowIssue {
+  id            String      @id @default(cuid())
+  importBatchId String
+  importBatch   ImportBatch @relation(fields: [importBatchId], references: [id], onDelete: Cascade)
+  rowNumber     Int
+  reason        String
+  rawSnippet    String?
+  createdAt     DateTime    @default(now())
+
+  @@index([importBatchId])
+}
+
+model PriceBar {
+  id               String                @id @default(cuid())
+  instrumentId     String
+  instrument       Instrument            @relation(fields: [instrumentId], references: [id])
+  sessionDate      DateTime              @db.Date
+  close            Decimal               @db.Decimal(18, 4)
+  volume           BigInt?
+  currency         String                @default("XOF")
+  dataSourceId     String
+  dataSource       DataSource            @relation(fields: [dataSourceId], references: [id])
+  importBatchId    String
+  importBatch      ImportBatch           @relation(fields: [importBatchId], references: [id])
+  importDate       DateTime
+  validationStatus PriceValidationStatus @default(valid)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  @@unique([instrumentId, sessionDate])
+  @@index([sessionDate])
+  @@index([importBatchId])
 }
