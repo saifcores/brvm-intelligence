@@ -7,10 +7,13 @@ import {
   RequireOnboarding,
 } from "./lib/auth/RequireAuth";
 import { AcademyProvider } from "./lib/academy/AcademyContext";
+import { DataProvider } from "./lib/data/DataContext";
 import { JournalProvider } from "./lib/journal/JournalContext";
 import { PortfolioProvider } from "./lib/portfolio/PortfolioContext";
 import { ThemeProvider } from "./lib/theme";
 import { WatchlistProvider } from "./lib/watchlist";
+import { DataPage } from "./pages/data/DataPage";
+import { ImportPage } from "./pages/data/ImportPage";
 import { AcademyPage } from "./pages/academy/AcademyPage";
 import { ExercisePage } from "./pages/academy/ExercisePage";
 import { LessonPage } from "./pages/academy/LessonPage";
@@ -39,7 +42,6 @@ import { OverviewPage } from "./pages/overview/OverviewPage";
 import { PlusPage } from "./pages/PlusPage";
 import { PortfolioPage } from "./pages/portfolio/PortfolioPage";
 import { SettingsPage } from "./pages/SettingsPage";
-import { StubPage } from "./pages/StubPage";
 
 export default function App() {
   return (
@@ -49,94 +51,92 @@ export default function App() {
           <PortfolioProvider>
             <AcademyProvider>
               <JournalProvider>
-                <BrowserRouter>
-                  <Routes>
-                    <Route element={<RequireGuest />}>
-                      <Route path="connexion" element={<LoginPage />} />
-                      <Route path="inscription" element={<SignupPage />} />
-                    </Route>
-
-                    <Route element={<RequireOnboarding />}>
-                      <Route path="onboarding" element={<OnboardingLayout />}>
-                        <Route index element={<Navigate to="1" replace />} />
-                        <Route path="1" element={<OnboardingLevelPage />} />
-                        <Route path="2" element={<OnboardingCapitalPage />} />
-                        <Route
-                          path="3"
-                          element={<OnboardingDisclaimerPage />}
-                        />
+                <DataProvider>
+                  <BrowserRouter>
+                    <Routes>
+                      <Route element={<RequireGuest />}>
+                        <Route path="connexion" element={<LoginPage />} />
+                        <Route path="inscription" element={<SignupPage />} />
                       </Route>
-                    </Route>
 
-                    <Route element={<RequireAuth />}>
-                      <Route element={<AppShell />}>
-                        <Route index element={<OverviewPage />} />
-                        <Route path="academy" element={<AcademyPage />} />
-                        <Route
-                          path="academy/levels/:levelId"
-                          element={<AcademyPage />}
-                        />
-                        <Route
-                          path="academy/lessons/:lessonId"
-                          element={<LessonPage />}
-                        />
-                        <Route
-                          path="academy/lessons/:lessonId/quiz"
-                          element={<QuizPage />}
-                        />
-                        <Route
-                          path="academy/exercises/:exerciseId"
-                          element={<ExercisePage />}
-                        />
-                        <Route path="market" element={<MarketPage />} />
-                        <Route path="companies" element={<CompaniesPage />} />
-                        <Route
-                          path="companies/:ticker"
-                          element={<CompanyPage />}
-                        >
+                      <Route element={<RequireOnboarding />}>
+                        <Route path="onboarding" element={<OnboardingLayout />}>
+                          <Route index element={<Navigate to="1" replace />} />
+                          <Route path="1" element={<OnboardingLevelPage />} />
+                          <Route path="2" element={<OnboardingCapitalPage />} />
                           <Route
-                            index
-                            element={<Navigate to="apercu" replace />}
+                            path="3"
+                            element={<OnboardingDisclaimerPage />}
                           />
-                          <Route path="apercu" element={<ApercuTab />} />
-                          <Route path="etats" element={<EtatsTab />} />
-                          <Route path="ratios" element={<RatiosTab />} />
-                          <Route
-                            path="dividendes"
-                            element={<DividendesTab />}
-                          />
-                          <Route path="notes" element={<NotesTab />} />
                         </Route>
-                        <Route path="portfolio" element={<PortfolioPage />} />
-                        <Route path="dividends" element={<DividendsPage />} />
-                        <Route path="journal" element={<JournalPage />} />
-                        <Route
-                          path="journal/:entryId"
-                          element={<JournalEntryPage />}
-                        />
-                        <Route path="glossary" element={<GlossaryPage />} />
-                        <Route
-                          path="data"
-                          element={
-                            <StubPage
-                              title="Données"
-                              description="Import et fraîcheur des données de séance."
-                            />
-                          }
-                        />
-                        <Route path="settings" element={<SettingsPage />} />
-                        <Route path="plus" element={<PlusPage />} />
-                        <Route path="dev/health" element={<DevHealthPage />} />
-                        <Route
-                          path="dev/components"
-                          element={<DevComponentsPage />}
-                        />
                       </Route>
-                    </Route>
 
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                  </Routes>
-                </BrowserRouter>
+                      <Route element={<RequireAuth />}>
+                        <Route element={<AppShell />}>
+                          <Route index element={<OverviewPage />} />
+                          <Route path="academy" element={<AcademyPage />} />
+                          <Route
+                            path="academy/levels/:levelId"
+                            element={<AcademyPage />}
+                          />
+                          <Route
+                            path="academy/lessons/:lessonId"
+                            element={<LessonPage />}
+                          />
+                          <Route
+                            path="academy/lessons/:lessonId/quiz"
+                            element={<QuizPage />}
+                          />
+                          <Route
+                            path="academy/exercises/:exerciseId"
+                            element={<ExercisePage />}
+                          />
+                          <Route path="market" element={<MarketPage />} />
+                          <Route path="companies" element={<CompaniesPage />} />
+                          <Route
+                            path="companies/:ticker"
+                            element={<CompanyPage />}
+                          >
+                            <Route
+                              index
+                              element={<Navigate to="apercu" replace />}
+                            />
+                            <Route path="apercu" element={<ApercuTab />} />
+                            <Route path="etats" element={<EtatsTab />} />
+                            <Route path="ratios" element={<RatiosTab />} />
+                            <Route
+                              path="dividendes"
+                              element={<DividendesTab />}
+                            />
+                            <Route path="notes" element={<NotesTab />} />
+                          </Route>
+                          <Route path="portfolio" element={<PortfolioPage />} />
+                          <Route path="dividends" element={<DividendsPage />} />
+                          <Route path="journal" element={<JournalPage />} />
+                          <Route
+                            path="journal/:entryId"
+                            element={<JournalEntryPage />}
+                          />
+                          <Route path="glossary" element={<GlossaryPage />} />
+                          <Route path="data" element={<DataPage />} />
+                          <Route path="data/import" element={<ImportPage />} />
+                          <Route path="settings" element={<SettingsPage />} />
+                          <Route path="plus" element={<PlusPage />} />
+                          <Route
+                            path="dev/health"
+                            element={<DevHealthPage />}
+                          />
+                          <Route
+                            path="dev/components"
+                            element={<DevComponentsPage />}
+                          />
+                        </Route>
+                      </Route>
+
+                      <Route path="*" element={<Navigate to="/" replace />} />
+                    </Routes>
+                  </BrowserRouter>
+                </DataProvider>
               </JournalProvider>
             </AcademyProvider>
           </PortfolioProvider>
