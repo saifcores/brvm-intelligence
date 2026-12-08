@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Sparkline } from "../../components/market/Sparkline";
 import {
   Button,
@@ -7,23 +7,32 @@ import {
   PriceChange,
   ProvenanceChip,
 } from "../../components/ui";
-import { useWatchlist } from "../../lib/watchlist";
+import { formatDataSourceLabel } from "../../lib/api/market";
 import {
-  companies,
-  countries,
-  formatFcfa,
-  marketSession,
-  sectors,
-  type CompanyQuote,
-} from "../../mocks/companies";
+  freshnessLabel,
+  useMarketData,
+  type MarketListRow,
+} from "../../lib/market/useMarketData";
+import { useWatchlist } from "../../lib/watchlist";
+import { formatFcfa } from "../../mocks/companies";
 import { MarketPanel } from "./MarketPanel";
 import styles from "./market.module.css";
 
 export function MarketPage() {
   const { isWatched, toggle, tickers } = useWatchlist();
+  const {
+    mode,
+    rows: marketRows,
+    isLoading,
+    error,
+    sessionLabel,
+    sourceLabel,
+    asOf,
+    loadPrices,
+    getPrices,
+  } = useMarketData();
+
   const [query, setQuery] = useState("");
-  const [sector, setSector] = useState("Tous");
-  const [country, setCountry] = useState("Tous");
   const [watchlistOnly, setWatchlistOnly] = useState(false);
   const [density, setDensity] = useState<"comfortable" | "compact">(
     "comfortable",
@@ -33,13 +42,7 @@ export function MarketPage() {
   const rows = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     const watched = new Set(tickers);
-    const filtered = companies.filter((company) => {
-      if (sector !== "Tous" && company.sector !== sector) {
-        return false;
-      }
-      if (country !== "Tous" && company.country !== country) {
-        return false;
-      }
+    const filtered = marketRows.filter((company) => {
       if (watchlistOnly && !watched.has(company.ticker)) {
         return false;
       }
@@ -52,37 +55,87 @@ export function MarketPage() {
       );
     });
 
-    return [...filtered].sort((a, b) => b.changePct - a.changePct);
-  }, [query, sector, country, watchlistOnly, tickers]);
+    return [...filtered].sort((a, b) => {
+      const aChange = a.changePct ?? Number.NEGATIVE_INFINITY;
+      const bChange = b.changePct ?? Number.NEGATIVE_INFINITY;
+      return bChange - aChange;
+    });
+  }, [marketRows, query, watchlistOnly, tickers]);
 
-  const selectedCompany =
-    companies.find((company) => company.ticker === selected) ?? null;
+  const selectedRow =
+    marketRows.find((company) => company.id === selected) ?? null;
+
+  useEffect(() => {
+    if (!selectedRow || mode !== "api") {
+      return;
+    }
+    void loadPrices(selectedRow.id).catch(() => {
+      // Panel shows empty/error state via missing prices.
+    });
+  }, [selectedRow, mode, loadPrices]);
 
   function clearFilters() {
     setQuery("");
-    setSector("Tous");
-    setCountry("Tous");
     setWatchlistOnly(false);
   }
+
+  const selectedPrices = selectedRow ? getPrices(selectedRow.id) : null;
+  const lastBar =
+    selectedPrices?.bars[selectedPrices.bars.length - 1] ?? undefined;
 
   return (
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>Market</h1>
+          <h1 className={styles.title}>Marché</h1>
           <p className={styles.subtitle}>
-            La cote complète de la séance du {marketSession.asOf}, au cours de
-            clôture.
+            {mode === "api"
+              ? "Instruments et cours importés — fin de séance uniquement, jamais du temps réel."
+              : `La cote de démonstration (fictive) · séance du ${asOf}.`}
           </p>
         </div>
         <div className={styles.meta}>
-          <FreshnessBadge status="current" label={marketSession.label} />
+          <FreshnessBadge
+            status={
+              lastBar?.freshness === "current"
+                ? "current"
+                : lastBar?.freshness === "stale"
+                  ? "stale"
+                  : "stale"
+            }
+            label={lastBar ? freshnessLabel(lastBar.freshness) : sessionLabel}
+          />
           <ProvenanceChip
-            source={marketSession.source}
-            asOf={`${marketSession.asOf} · Officielle`}
+            source={
+              lastBar
+                ? formatDataSourceLabel(
+                    lastBar.source.code,
+                    lastBar.source.category,
+                  )
+                : sourceLabel
+            }
+            asOf={`${asOf} · Fin de séance`}
           />
         </div>
       </header>
+
+      {mode === "demo" ? (
+        <div className={styles.banner} role="status">
+          <p className={styles.bannerTitle}>
+            Données de démonstration (fictives)
+          </p>
+          <p className={styles.bannerBody}>
+            {error ??
+              "L'API marché est indisponible. Ces cotations ne sont pas officielles."}
+          </p>
+        </div>
+      ) : null}
+
+      {isLoading ? (
+        <p className={styles.footer} role="status">
+          Chargement des instruments…
+        </p>
+      ) : null}
 
       <div className={styles.toolbar}>
         <label className={styles.field}>
@@ -93,34 +146,6 @@ export function MarketPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Symbole ou société"
           />
-        </label>
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Secteur</span>
-          <select
-            className={styles.select}
-            value={sector}
-            onChange={(event) => setSector(event.target.value)}
-          >
-            {sectors.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>Pays</span>
-          <select
-            className={styles.select}
-            value={country}
-            onChange={(event) => setCountry(event.target.value)}
-          >
-            {countries.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
         </label>
         <label className={styles.toggleRow}>
           <input
@@ -150,27 +175,19 @@ export function MarketPage() {
         </div>
       </div>
 
-      <p className={styles.footer}>Trier : Plus fortes hausses de la séance</p>
-
       <div
-        className={[
-          styles.layout,
-          selectedCompany ? styles.layoutWithPanel : "",
-        ]
+        className={[styles.layout, selectedRow ? styles.layoutWithPanel : ""]
           .filter(Boolean)
           .join(" ")}
       >
         {rows.length === 0 ? (
           <EmptyState
             title="Aucune société ne correspond"
-            description={`Aucun résultat pour « ${query || "…"} » avec les filtres Secteur : ${sector} et Pays : ${country}.`}
+            description={`Aucun résultat pour « ${query || "…"} ».`}
             action={
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <Button variant="secondary" onClick={clearFilters}>
-                  Effacer les filtres
-                </Button>
-                <Button onClick={clearFilters}>Voir toute la cote</Button>
-              </div>
+              <Button variant="secondary" onClick={clearFilters}>
+                Effacer les filtres
+              </Button>
             }
           />
         ) : (
@@ -183,9 +200,7 @@ export function MarketPage() {
                 .filter(Boolean)
                 .join(" ")}
             >
-              <caption className="sr-only">
-                Cote de la séance du {marketSession.asOf}
-              </caption>
+              <caption className="sr-only">Cote de marché</caption>
               <thead>
                 <tr>
                   <th scope="col">Ma liste</th>
@@ -202,20 +217,17 @@ export function MarketPage() {
                   <th scope="col" className={styles.right}>
                     Volume
                   </th>
-                  <th scope="col" className={styles.right}>
-                    Valeur échangée
-                  </th>
                   <th scope="col">30 séances</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((company) => (
                   <MarketRow
-                    key={company.ticker}
+                    key={company.id}
                     company={company}
-                    selected={selected === company.ticker}
+                    selected={selected === company.id}
                     watched={isWatched(company.ticker)}
-                    onSelect={() => setSelected(company.ticker)}
+                    onSelect={() => setSelected(company.id)}
                     onToggleWatch={() => toggle(company.ticker)}
                   />
                 ))}
@@ -224,17 +236,20 @@ export function MarketPage() {
           </div>
         )}
 
-        {selectedCompany ? (
+        {selectedRow ? (
           <MarketPanel
-            company={selectedCompany}
+            row={selectedRow}
+            prices={selectedPrices}
+            sourceLabel={sourceLabel}
             onClose={() => setSelected(null)}
           />
         ) : null}
       </div>
 
       <p className={styles.footer}>
-        Source : {marketSession.source} · séance du {marketSession.asOf} · cours
-        en FCFA · valeur échangée en millions de FCFA. Données de démonstration.
+        Source : {sourceLabel} · {asOf} · cours en FCFA · fin de séance
+        uniquement
+        {mode === "demo" ? " · données fictives" : " · données importées"}.
       </p>
     </div>
   );
@@ -247,7 +262,7 @@ function MarketRow({
   onSelect,
   onToggleWatch,
 }: {
-  company: CompanyQuote;
+  company: MarketListRow;
   selected: boolean;
   watched: boolean;
   onSelect: () => void;
@@ -277,17 +292,6 @@ function MarketRow({
       <td>
         <button type="button" className={styles.rowButton} onClick={onSelect}>
           <span className={styles.mono}>{company.ticker}</span>
-          {!company.validated ? (
-            <span
-              style={{
-                marginLeft: 8,
-                fontSize: 11,
-                color: "var(--color-text-muted)",
-              }}
-            >
-              Non validée
-            </span>
-          ) : null}
         </button>
       </td>
       <td>
@@ -297,19 +301,28 @@ function MarketRow({
       </td>
       <td>{company.sector}</td>
       <td>{company.country}</td>
-      <td className={styles.right}>{formatFcfa(company.last)}</td>
       <td className={styles.right}>
-        <PriceChange value={company.changePct} />
+        {company.last === null ? "—" : formatFcfa(company.last)}
       </td>
-      <td className={styles.right}>{formatFcfa(company.volume)}</td>
       <td className={styles.right}>
-        {company.valueM.toLocaleString("fr-FR", {
-          minimumFractionDigits: 1,
-          maximumFractionDigits: 1,
-        })}
+        {company.changePct === null ? (
+          "—"
+        ) : (
+          <PriceChange value={company.changePct} />
+        )}
+      </td>
+      <td className={styles.right}>
+        {company.volume === null ? "—" : formatFcfa(company.volume)}
       </td>
       <td>
-        <Sparkline values={company.spark30} positive={company.changePct >= 0} />
+        {company.spark30.length > 1 ? (
+          <Sparkline
+            values={company.spark30}
+            positive={(company.changePct ?? 0) >= 0}
+          />
+        ) : (
+          "—"
+        )}
       </td>
     </tr>
   );

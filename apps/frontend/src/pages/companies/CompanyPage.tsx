@@ -34,7 +34,7 @@ export function CompanyPage() {
   return (
     <div className={styles.page}>
       <p className={styles.breadcrumb}>
-        <Link to="/companies">Companies</Link> · {company.ticker}
+        <Link to="/companies">Sociétés</Link> · {company.ticker}
       </p>
 
       <header className={styles.companyHeader}>

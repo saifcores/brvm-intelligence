@@ -38,7 +38,7 @@ export function LessonPage() {
       <div className={styles.page}>
         <h1 className={styles.title}>Leçon introuvable</h1>
         <Button variant="secondary" onClick={() => navigate('/academy')}>
-          Retour à Academy
+          Retour à l&apos;académie
         </Button>
       </div>
     )
@@ -68,7 +68,7 @@ export function LessonPage() {
   return (
     <div className={styles.page}>
       <p className={styles.crumb}>
-        <Link to="/academy">Academy</Link>
+        <Link to="/academy">Académie</Link>
         <span>·</span>
         <Link to={`/academy/levels/${level.id}`}>
           {level.code} · {level.title}

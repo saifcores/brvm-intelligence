@@ -39,7 +39,7 @@ describe("Companies", () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByRole("heading", { name: "Companies" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Sociétés" })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: /Sonatel/i }));
     expect(await screen.findByText(/Opérateur télécoms leader/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Ratios" })).toBeTruthy();

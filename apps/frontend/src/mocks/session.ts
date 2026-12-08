@@ -28,34 +28,34 @@ export const sessionFreshness: {
 export const navItems: NavItem[] = [
   {
     id: 'overview',
-    label: 'Overview',
+    label: "Vue d'ensemble",
     path: '/',
     group: 'primary',
     mobile: true,
   },
   {
     id: 'academy',
-    label: 'Academy',
+    label: 'Académie',
     path: '/academy',
     group: 'primary',
     mobile: true,
   },
   {
     id: 'market',
-    label: 'Market',
+    label: 'Marché',
     path: '/market',
     group: 'primary',
     mobile: true,
   },
   {
     id: 'companies',
-    label: 'Companies',
+    label: 'Sociétés',
     path: '/companies',
     group: 'primary',
   },
   {
     id: 'portfolio',
-    label: 'Portfolio',
+    label: 'Portefeuille',
     path: '/portfolio',
     badge: 'Simulé',
     group: 'primary',
@@ -63,7 +63,7 @@ export const navItems: NavItem[] = [
   },
   {
     id: 'dividends',
-    label: 'Dividends',
+    label: 'Dividendes',
     path: '/dividends',
     group: 'secondary',
   },

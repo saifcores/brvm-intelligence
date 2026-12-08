@@ -48,7 +48,11 @@ export function DevComponentsPage() {
           Champs
         </h2>
         <div style={{ maxWidth: 360, display: "grid", gap: 16 }}>
-          <TextField label="Email" name="email" placeholder="vous@exemple.ci" />
+          <TextField
+            label="Adresse e-mail"
+            name="email"
+            placeholder="toi@exemple.ci"
+          />
           <TextField
             label="Mot de passe"
             name="password"
@@ -134,7 +138,7 @@ export function DevComponentsPage() {
         <Skeleton height={72} />
         <EmptyState
           title="Aucun résultat"
-          description="Affinez votre recherche ou réinitialisez les filtres."
+          description="Affine ta recherche ou réinitialise les filtres."
           action={<Button variant="secondary">Réinitialiser</Button>}
         />
         <ErrorState

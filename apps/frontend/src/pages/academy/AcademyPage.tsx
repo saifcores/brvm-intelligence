@@ -39,7 +39,7 @@ export function AcademyPage() {
                 className={styles.badge}
                 onClick={() => navigate('/academy')}
               >
-                ← Academy
+                ← Académie
               </button>
             </p>
             <h1 className={styles.title}>
@@ -81,7 +81,7 @@ export function AcademyPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>Academy</h1>
+          <h1 className={styles.title}>Académie</h1>
           <p className={styles.subtitle}>
             Six niveaux, du fonctionnement de la BRVM à la gestion du risque. Tu
             peux ouvrir n&apos;importe quelle leçon.

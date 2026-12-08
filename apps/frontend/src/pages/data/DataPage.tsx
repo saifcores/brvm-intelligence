@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom'
-import { Button, DataTable, type DataTableColumn } from '../../components/ui'
-import { useData } from '../../lib/data/DataContext'
+import { useNavigate } from "react-router-dom";
+import { Button, DataTable, type DataTableColumn } from "../../components/ui";
+import { useData } from "../../lib/data/DataContext";
 import {
   calendarDays,
   dataMeta,
@@ -9,41 +9,41 @@ import {
   pendingValidation,
   type DataSource,
   type ImportJournalEntry,
-} from '../../mocks/data'
-import styles from './data.module.css'
+} from "../../mocks/data";
+import styles from "./data.module.css";
 
 const importColumns: DataTableColumn<ImportJournalEntry>[] = [
   {
-    key: 'importedAt',
-    header: 'Date',
+    key: "importedAt",
+    header: "Date",
     render: (row) => row.importedAtLabel,
   },
   {
-    key: 'file',
-    header: 'Fichier',
+    key: "file",
+    header: "Fichier",
     mono: true,
     render: (row) => row.fileName,
   },
   {
-    key: 'session',
-    header: 'Séance',
+    key: "session",
+    header: "Séance",
     render: (row) => row.sessionLabel,
   },
   {
-    key: 'lines',
-    header: 'Lignes',
-    align: 'right',
+    key: "lines",
+    header: "Lignes",
+    align: "right",
     render: (row) => row.linesLabel,
   },
   {
-    key: 'result',
-    header: 'Résultat',
+    key: "result",
+    header: "Résultat",
     render: (row) => (
       <span
         className={
-          row.result === 'complete'
+          row.result === "complete"
             ? styles.resultComplete
-            : row.result === 'partial'
+            : row.result === "partial"
               ? styles.resultPartial
               : styles.resultPending
         }
@@ -53,58 +53,58 @@ const importColumns: DataTableColumn<ImportJournalEntry>[] = [
     ),
   },
   {
-    key: 'by',
-    header: 'Par',
+    key: "by",
+    header: "Par",
     render: (row) => row.by,
   },
-]
+];
 
 const sourceColumns: DataTableColumn<DataSource>[] = [
   {
-    key: 'name',
-    header: 'Source',
+    key: "name",
+    header: "Source",
     render: (row) => row.name,
   },
   {
-    key: 'formats',
-    header: 'Format',
+    key: "formats",
+    header: "Format",
     render: (row) => row.formats,
   },
   {
-    key: 'nature',
-    header: 'Nature',
+    key: "nature",
+    header: "Nature",
     render: (row) => row.nature,
   },
   {
-    key: 'frequency',
-    header: 'Fréquence',
+    key: "frequency",
+    header: "Fréquence",
     render: (row) => row.frequency,
   },
   {
-    key: 'updated',
-    header: 'Dernière mise à jour',
+    key: "updated",
+    header: "Dernière mise à jour",
     render: (row) => row.lastUpdateLabel,
   },
-]
+];
 
-function dayClass(status: (typeof calendarDays)[number]['status']): string {
+function dayClass(status: (typeof calendarDays)[number]["status"]): string {
   switch (status) {
-    case 'validated':
-      return `${styles.day} ${styles.dayValidated}`
-    case 'pending':
-      return `${styles.day} ${styles.dayPending}`
-    case 'missing':
-      return `${styles.day} ${styles.dayMissing}`
-    case 'closed':
-      return `${styles.day} ${styles.dayClosed}`
+    case "validated":
+      return `${styles.day} ${styles.dayValidated}`;
+    case "pending":
+      return `${styles.day} ${styles.dayPending}`;
+    case "missing":
+      return `${styles.day} ${styles.dayMissing}`;
+    case "closed":
+      return `${styles.day} ${styles.dayClosed}`;
     default:
-      return `${styles.day} ${styles.dayEmpty}`
+      return `${styles.day} ${styles.dayEmpty}`;
   }
 }
 
 export function DataPage() {
-  const navigate = useNavigate()
-  const { imports } = useData()
+  const navigate = useNavigate();
+  const { imports, sourceMode, isLoading, error } = useData();
 
   return (
     <div className={styles.page}>
@@ -116,10 +116,28 @@ export function DataPage() {
           </p>
           <p className={styles.role}>{dataMeta.roleLabel}</p>
         </div>
-        <Button onClick={() => navigate('/data/import')}>
+        <Button onClick={() => navigate("/data/import")}>
           Importer un fichier
         </Button>
       </header>
+
+      {sourceMode === "demo" ? (
+        <div className={styles.banner} role="status">
+          <p className={styles.bannerTitle}>
+            Données de démonstration (fictives)
+          </p>
+          <p className={styles.bannerBody}>
+            {error ??
+              "L'API marché est indisponible. Le journal ci-dessous n'est pas une source officielle."}
+          </p>
+        </div>
+      ) : null}
+
+      {isLoading ? (
+        <p className={styles.hint} role="status">
+          Chargement du journal d&apos;imports…
+        </p>
+      ) : null}
 
       <section className={styles.cards} aria-label="État des données">
         <article className={styles.card}>
@@ -139,7 +157,10 @@ export function DataPage() {
           </span>
           <p className={styles.cardHint}>{pendingValidation.detail}</p>
           <div className={styles.cardActions}>
-            <Button variant="secondary" onClick={() => navigate('/data/import')}>
+            <Button
+              variant="secondary"
+              onClick={() => navigate("/data/import")}
+            >
               Examiner
             </Button>
           </div>
@@ -155,7 +176,7 @@ export function DataPage() {
           <div className={styles.cardActions}>
             <Button
               variant="secondary"
-              onClick={() => navigate('/data/import')}
+              onClick={() => navigate("/data/import")}
             >
               Importer ce bulletin
             </Button>
@@ -175,12 +196,10 @@ export function DataPage() {
               className={dayClass(day.status)}
               role="listitem"
               aria-label={
-                day.iso
-                  ? `${day.iso} · ${day.status}`
-                  : 'Jour hors période'
+                day.iso ? `${day.iso} · ${day.status}` : "Jour hors période"
               }
             >
-              {day.day ?? ''}
+              {day.day ?? ""}
             </div>
           ))}
         </div>
@@ -232,5 +251,5 @@ export function DataPage() {
         Outil éducatif. Ne constitue pas un conseil en investissement.
       </p>
     </div>
-  )
+  );
 }

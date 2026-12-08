@@ -34,7 +34,7 @@ describe("AppShell", () => {
           <MemoryRouter initialEntries={["/"]}>
             <Routes>
               <Route element={<AppShell />}>
-                <Route index element={<p>Overview content</p>} />
+                <Route index element={<p>Contenu vue d&apos;ensemble</p>} />
               </Route>
             </Routes>
           </MemoryRouter>
@@ -48,14 +48,14 @@ describe("AppShell", () => {
     expect(sidebar).toBeTruthy();
     expect(
       Array.from(sidebar.querySelectorAll("a")).some((link) =>
-        link.textContent?.includes("Overview"),
+        link.textContent?.includes("Vue d'ensemble"),
       ),
     ).toBe(true);
     expect(
       Array.from(sidebar.querySelectorAll("a")).some((link) =>
-        link.textContent?.includes("Portfolio"),
+        link.textContent?.includes("Portefeuille"),
       ),
     ).toBe(true);
-    expect(screen.getByText("Overview content")).toBeTruthy();
+    expect(screen.getByText("Contenu vue d'ensemble")).toBeTruthy();
   });
 });

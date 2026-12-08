@@ -57,8 +57,8 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
           />
         </div>
         <div className={styles.paletteBody}>
-          La recherche globale sera branchée plus tard. Essayez Overview,
-          Market ou Academy via la navigation.
+          La recherche globale sera branchée plus tard. Essaie Vue
+          d&apos;ensemble, Marché ou Académie via la navigation.
         </div>
         <div className={styles.paletteFooter}>
           <span>

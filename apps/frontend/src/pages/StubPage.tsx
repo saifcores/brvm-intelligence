@@ -15,7 +15,7 @@ export function StubPage({ title, description }: StubPageProps) {
       </header>
       <EmptyState
         title="À construire"
-        description="Cet écran est un placeholder du lot fondations. Le contenu métier arrivera dans un prochain lot."
+        description="Cet écran est une maquette du lot fondations. Le contenu métier arrivera dans un prochain lot."
       />
     </>
   );

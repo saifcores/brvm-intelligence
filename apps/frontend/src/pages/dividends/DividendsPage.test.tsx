@@ -57,7 +57,7 @@ describe("DividendsPage", () => {
     const user = userEvent.setup();
     renderDividends();
 
-    expect(screen.getByRole("heading", { name: "Dividends" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Dividendes" })).toBeTruthy();
     expect(screen.getAllByText("SGBC").length).toBeGreaterThan(0);
     expect(screen.getByText(/Dates à confirmer/)).toBeTruthy();
 

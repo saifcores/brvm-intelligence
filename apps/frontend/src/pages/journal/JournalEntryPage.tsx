@@ -307,7 +307,7 @@ export function JournalEntryPage() {
             type="date"
             value={draft.reviewOn}
             onChange={(event) => patch("reviewOn", event.target.value)}
-            hint="Tu recevras un rappel discret dans Overview."
+            hint="Tu recevras un rappel discret dans la vue d'ensemble."
           />
         </div>
 

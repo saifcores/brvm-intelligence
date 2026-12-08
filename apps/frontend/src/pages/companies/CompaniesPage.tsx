@@ -46,7 +46,7 @@ export function CompaniesPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>Companies</h1>
+          <h1 className={styles.title}>Sociétés</h1>
           <p className={styles.subtitle}>
             Les sociétés cotées à la BRVM, pays par pays et secteur par secteur.
           </p>

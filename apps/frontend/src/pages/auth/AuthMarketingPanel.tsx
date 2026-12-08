@@ -7,7 +7,9 @@ export function AuthMarketingPanel() {
       <h2 className={styles.marketingTitle}>
         La bourse régionale de l&apos;UEMOA, expliquée
       </h2>
-      <p className={styles.marketingTagline}>Understand. Analyze. Invest.</p>
+      <p className={styles.marketingTagline}>
+        Comprendre. Analyser. Investir.
+      </p>
       <p className={styles.marketingBody}>
         Suis la cote de fin de séance, analyse les sociétés cotées et
         entraîne-toi avec un portefeuille simulé — sans ordre réel.

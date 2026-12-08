@@ -63,7 +63,7 @@ export function DividendsPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>Dividends</h1>
+          <h1 className={styles.title}>Dividendes</h1>
           <p className={styles.subtitle}>
             Calendrier des détachements et paiements, et tes revenus simulés.
           </p>

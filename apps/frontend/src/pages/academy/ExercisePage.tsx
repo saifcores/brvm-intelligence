@@ -18,7 +18,7 @@ export function ExercisePage() {
       <div className={styles.page}>
         <h1 className={styles.title}>Exercice introuvable</h1>
         <Button variant="secondary" onClick={() => navigate('/academy')}>
-          Retour à Academy
+          Retour à l&apos;académie
         </Button>
       </div>
     )
@@ -44,7 +44,7 @@ export function ExercisePage() {
   return (
     <div className={styles.page}>
       <p className={styles.crumb}>
-        <Link to="/academy">Academy</Link>
+        <Link to="/academy">Académie</Link>
         <span>·</span>
         <span>{practicalExercise.levelLabel}</span>
       </p>

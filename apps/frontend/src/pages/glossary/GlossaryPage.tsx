@@ -104,7 +104,7 @@ export function GlossaryPage() {
       </div>
 
       <p className={styles.footer}>
-        <Link to="/academy">Retour à Academy</Link>
+        <Link to="/academy">Retour à l&apos;académie</Link>
       </p>
     </div>
   )

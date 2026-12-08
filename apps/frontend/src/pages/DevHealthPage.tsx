@@ -30,11 +30,11 @@ export function DevHealthPage() {
       try {
         const response = await fetch(apiUrl(), { signal: controller.signal });
         if (!response.ok) {
-          throw new Error(`Health check failed with ${response.status}`);
+          throw new Error(`Vérification santé échouée (${response.status})`);
         }
         const body = (await response.json()) as HealthReport;
         if (body.database !== "up") {
-          throw new Error("Database is down");
+          throw new Error("Base de données indisponible");
         }
         setState("ok");
       } catch (error) {

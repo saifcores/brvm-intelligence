@@ -70,7 +70,7 @@ function renderAcademy(path = "/academy") {
 describe("Academy L5", () => {
   it("shows hub with levels and resume card", () => {
     renderAcademy();
-    expect(screen.getByRole("heading", { name: "Academy" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Académie" })).toBeTruthy();
     expect(screen.getByText("Comprendre la BRVM et l’UEMOA")).toBeTruthy();
     expect(screen.getByText("Reprendre")).toBeTruthy();
     expect(screen.getByText(/Qu’est-ce qu’un dividende/)).toBeTruthy();

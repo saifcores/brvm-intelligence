@@ -59,7 +59,7 @@ export function PortfolioPage() {
       <header className={styles.header}>
         <div>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <h1 className={styles.title}>Portfolio</h1>
+            <h1 className={styles.title}>Portefeuille</h1>
             <SimulatedBadge />
           </div>
           <p className={styles.subtitle}>

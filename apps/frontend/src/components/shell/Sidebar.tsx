@@ -14,7 +14,7 @@ export function Sidebar() {
           BRVM Intelligence
         </NavLink>
         <span className={styles.brandTagline}>
-          Understand. Analyze. Invest.
+          Comprendre. Analyser. Investir.
         </span>
       </div>
 

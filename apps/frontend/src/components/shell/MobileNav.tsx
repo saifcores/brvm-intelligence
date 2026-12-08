@@ -2,10 +2,10 @@ import { NavLink } from 'react-router-dom'
 import styles from './shell.module.css'
 
 const items: { path: string; label: string; end?: boolean }[] = [
-  { path: '/', label: 'Overview', end: true },
-  { path: '/academy', label: 'Academy' },
-  { path: '/market', label: 'Market' },
-  { path: '/portfolio', label: 'Portfolio' },
+  { path: '/', label: "Vue d'ensemble", end: true },
+  { path: '/academy', label: 'Académie' },
+  { path: '/market', label: 'Marché' },
+  { path: '/portfolio', label: 'Portefeuille' },
   { path: '/plus', label: 'Plus' },
 ]
 

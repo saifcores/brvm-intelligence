@@ -26,7 +26,7 @@ export function QuizPage() {
       <div className={styles.page}>
         <h1 className={styles.title}>Quiz indisponible</h1>
         <Button variant="secondary" onClick={() => navigate("/academy")}>
-          Retour à Academy
+          Retour à l&apos;académie
         </Button>
       </div>
     );

@@ -327,13 +327,13 @@ function LessonResumeCard() {
   if (!resume) {
     return (
       <article className={styles.card}>
-        <h2 className={styles.cardTitle}>Academy</h2>
+        <h2 className={styles.cardTitle}>Académie</h2>
         <p className={styles.cardMeta}>
           Six niveaux pour comprendre la BRVM à ton rythme.
         </p>
         <div>
           <Button variant="secondary" onClick={() => navigate("/academy")}>
-            Ouvrir Academy
+            Ouvrir l&apos;académie
           </Button>
         </div>
       </article>
