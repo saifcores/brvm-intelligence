@@ -13,11 +13,17 @@ export function NotesTab() {
   return (
     <div className={styles.section}>
       <p className={styles.cardMeta}>
-        Ces notes sont visibles par toi seul. Elles seront reliées au Journal
-        dans un prochain lot.
+        Ces notes sont visibles par toi seul. Pour une thèse complète avec date
+        de relecture, ouvre le Journal.
       </p>
       <div>
-        <Button onClick={() => navigate("/journal")}>Noter ma décision</Button>
+        <Button
+          onClick={() =>
+            navigate(`/journal/new?ticker=${encodeURIComponent(ticker)}`)
+          }
+        >
+          Noter ma décision
+        </Button>
       </div>
 
       {profile.notes.length === 0 ? (

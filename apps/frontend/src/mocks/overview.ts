@@ -98,20 +98,20 @@ export const watchlistRows: WatchlistRow[] = [
 export const upcomingEvents: UpcomingEvent[] = [
   {
     id: "1",
-    date: "12 déc.",
-    label: "SNTS · détachement dividende",
+    date: "11 déc.",
+    label: "SGBC · détachement dividende",
     kind: "Dividende",
   },
   {
     id: "2",
-    date: "18 déc.",
-    label: "ORAC · assemblée générale",
-    kind: "AG",
+    date: "15 déc.",
+    label: "Relire ma note sur SIBC",
+    kind: "Journal",
   },
   {
     id: "3",
-    date: "22 déc.",
-    label: "Relire ma note sur SGBC",
-    kind: "Journal",
+    date: "19 déc.",
+    label: "SGBC · paiement dividende",
+    kind: "Dividende",
   },
 ];

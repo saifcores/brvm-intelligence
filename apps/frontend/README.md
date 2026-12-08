@@ -25,11 +25,11 @@ les variables `VITE_*` dans le `.env` à la racine du dépôt et proxifie
 ```
 src/
   styles/           tokens + global
-  lib/              thème, auth, watchlist, portfolio, academy
+  lib/              thème, auth, watchlist, portfolio, academy, journal
   components/ui/    primitives du design system
   components/shell/ sidebar, top bar, mobile nav, Cmd/Ctrl+K
   pages/            auth, overview, market, companies, academy…
-  mocks/            séance, cote, fiches, contenus Academy
+  mocks/            séance, cote, fiches, Academy, dividendes
 ```
 
 ## Routes
@@ -49,7 +49,10 @@ src/
 | `/academy/lessons/:lessonId/quiz` | quiz (Q / correction / résultat)                 |
 | `/academy/exercises/:exerciseId`  | exercice pratique (PER Sonatel)                  |
 | `/glossary`                       | glossaire A–Z + recherche                        |
-| `/dividends`, `/journal`, `/data` | stubs                                            |
+| `/dividends`                      | calendrier détachements / paiements              |
+| `/journal`                        | fil chronologique des décisions                  |
+| `/journal/:entryId`               | édition / revue (`new` pour créer)               |
+| `/data`                           | stub (lot L7)                                    |
 | `/settings`                       | compte mock + variantes Overview                 |
 | `/plus`                           | menu mobile « Plus »                             |
 | `/dev/components`                 | revue visuelle des composants                    |
@@ -57,7 +60,7 @@ src/
 
 Auth mock : `localStorage` (`brvm.auth`, `brvm.onboarding`, `brvm.flags`).
 Watchlist : `brvm.watchlist`. Portefeuille : `brvm.portfolio`.
-Academy : `brvm.academy` (progression leçons / quiz).
+Academy : `brvm.academy`. Journal : `brvm.journal`.
 N’importe quel e-mail + mot de passe ≥ 8 caractères fonctionne.
 
 Thème : bouton dans la top bar, attribut `data-theme` sur `<html>`.
